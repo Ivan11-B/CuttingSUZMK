@@ -1,47 +1,44 @@
 package org.example;
 
-import java.io.IOException;
+import com.alibaba.excel.exception.ExcelGenerateException;
 
-public class Cutting
-{
-    public static void main( String[] args )
-    {
-        Detail[] details = new Detail[]{new Detail("1", 1932, 1932),
-                new Detail("1", 1932, 1932),
-                new Detail("2",2060, 560),
-                new Detail("3",2060, 410),
-                new Detail("4",1590, 360),
-                new Detail("4",1590, 360),
-                new Detail("5",1590, 250),
-        };
+import javax.swing.*;
+import java.awt.*;
+import java.io.File;
+
+public class Cutting {
+    public static void main(String[] args) {
 
 
-        long countList = Separator.getCountList(details, 6000,2000);
+        String filePath = MyPath.getPathToFile(); //выбор пути к файлу
 
-        System.out.println(countList);
+        if (filePath == null) {
+            System.out.println("Не выбран путь!");
+            return;
+        }
 
-        DxfWriter dxf = null;
+        String newFilePath = filePath.substring(0, filePath.length() - 4) + "-Res.xlsx";
+
+        int rowStart = 1;
+
         try {
-            dxf = new DxfWriter("мой_прямоугольник.dxf");
-            // Рисуем прямоугольник с координатами левого нижнего угла (10, 10), шириной 50, высотой 30
+            DetailService.readFileAndWrite(filePath, newFilePath, rowStart);
+            System.out.println("Запись нового файла завершена: " + newFilePath);
 
-            for (int i = 0; i < countList; i++) {
-                dxf.drawRectangle(0, -i * 2000, 6000, -2000, 5);
-            }
-
-            for (Detail detail : details) {
-                dxf.drawRectangle(detail.x, -((detail.numberList - 1) * 2000) + detail.y, detail.length, -detail.width, 1);
-                dxf.drawText(detail.sequenceNumber, detail.x + 50, -((detail.numberList - 1) * 2000) + detail.y - 150, 10, 0);
-            }
-
-            System.out.println("DXF файл успешно создан!");
-
-        } catch (IOException e) {
-            System.err.println("Ошибка при создании файла: " + e.getMessage());
-        } finally {
-            if (dxf != null) {
-                dxf.close();
-            }
+            //открытие файла
+            Desktop desktop = Desktop.getDesktop();
+            desktop.open(new File(newFilePath));
+        } catch (ExcelGenerateException e) {
+            JOptionPane.showMessageDialog(null,
+                    "Ошибка: Результирующий файл открыт. Закройте!",
+                    "Исключение",
+                    JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null,
+                    "Ошибка: " + e.getMessage(),
+                    "Исключение",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }

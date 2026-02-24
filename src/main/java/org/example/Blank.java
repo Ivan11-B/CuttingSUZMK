@@ -1,17 +1,17 @@
 package org.example;
 
 public class Blank {
-    int length;
-    int width;
+    Double length;
+    Double width;
 
-    int x;
+    Double x;
 
-    int y;
+    Double y;
 
     int numberList;
     Blank next;
 
-    public Blank(int length, int width, int numberList, int x, int y) {
+    public Blank(Double length, Double width, int numberList, Double x, Double y) {
         this.length = length;
         this.width = width;
         this.numberList = numberList;
