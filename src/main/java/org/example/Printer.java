@@ -5,13 +5,13 @@ import java.util.List;
 
 public class Printer {
 
-    public static void print(long countList, List<Detail> list, int number) {
+    public static void print(long countList, List<Detail> list, int number, String filePath) {
         int length = 6000;
         int width = 1500;
 
         DxfWriter dxf = null;
         try {
-            dxf = new DxfWriter("Лист " + number + ".dxf");
+            dxf = new DxfWriter(filePath + "Лист " + number + ".dxf");
             // Рисуем прямоугольник с координатами левого нижнего угла (10, 10), шириной 50, высотой 30
 
             for (int i = 0; i < countList; i++) {

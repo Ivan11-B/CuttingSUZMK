@@ -74,7 +74,7 @@ public class DetailService {
         for (List<Detail> list : lists.values()) {
             long countList = Separator.getCountList(list, 6000.0, 1500.0);
             System.out.println(countList);
-            Printer.print(countList, list, number);
+            Printer.print(countList, list, number, newFilePath);
             number++;
 
         }
